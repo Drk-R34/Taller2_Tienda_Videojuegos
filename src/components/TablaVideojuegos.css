@@ -1,0 +1,226 @@
+/*==============================
+      RETRO CONSOLE STYLE
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:#16112e;
+    color:white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+}
+
+/*==============================
+      CONTENEDOR
+==============================*/
+
+.pantalla{
+
+    width:95%;
+    max-width:1300px;
+    margin:30px auto;
+
+}
+
+/*==============================
+      TITULO
+==============================*/
+
+.titulo{
+
+    margin-bottom:25px;
+
+}
+
+.titulo h1{
+
+    color:#ffd43b;
+
+    font-size:42px;
+
+    text-shadow:
+        4px 4px 0 #7b2cbf;
+
+    letter-spacing:4px;
+
+}
+
+.titulo p{
+
+    margin-top:10px;
+
+    color:#9ca3ff;
+
+    letter-spacing:2px;
+
+}
+
+/*==============================
+      TABLA
+==============================*/
+
+.tabla-container{
+
+    overflow-x:auto;
+
+    border:5px solid #6a4cff;
+
+    background:#221a44;
+
+    box-shadow:
+
+        0 0 0 5px #3d2f77,
+
+        8px 8px 0 #090616;
+
+}
+
+/*==============================
+      TABLA
+==============================*/
+
+table{
+
+    width:100%;
+    min-width:950px;
+
+    border-collapse:collapse;
+
+}
+
+/*==============================
+      HEADER
+==============================*/
+
+thead{
+
+    background:#4d3ca8;
+
+}
+
+th{
+
+    color:#fff56d;
+
+    padding:18px;
+
+    border:3px solid #6f5fe6;
+
+    text-transform:uppercase;
+
+}
+
+/*==============================
+      FILAS
+==============================*/
+
+td{
+
+    padding:18px;
+
+    border:2px solid #45377d;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:#2b2258;
+
+}
+
+tbody tr:hover{
+
+    background:#41357d;
+
+}
+
+/*==============================
+      ESTADO
+==============================*/
+
+.estado{
+
+    font-weight:bold;
+
+}
+
+.on{
+
+    color:#57ff5f;
+
+}
+
+.off{
+
+    color:#ff5f5f;
+
+}
+
+/*==============================
+      BARRA
+==============================*/
+
+progress{
+
+    width:160px;
+
+    height:18px;
+
+    appearance:none;
+
+}
+
+progress::-webkit-progress-bar{
+
+    background:#090616;
+
+    border:2px solid #6a4cff;
+
+}
+
+progress::-webkit-progress-value{
+
+    background:#37ff77;
+
+}
+
+progress::-moz-progress-bar{
+
+    background:#37ff77;
+
+}
+
+/*==============================
+      RESPONSIVE
+==============================*/
+
+@media(max-width:768px){
+
+    .pantalla{
+
+        width:98%;
+
+    }
+
+    .titulo h1{
+
+        font-size:30px;
+
+    }
+
+    table{
+
+        min-width:850px;
+
+    }
+
+}

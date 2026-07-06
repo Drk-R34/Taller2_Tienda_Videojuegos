@@ -1,71 +1,91 @@
-import "./TablaVideojuegos.css"
+import "./TablaVideojuegos.css";
+import { useNavigate } from "react-router-dom";
 
-function Videojuegos({ videojuegos }) {
-    return (
-        <div className="pantalla">
+function TablaVideojuegos({ videojuegos, onEliminar }) {
+  const navigate = useNavigate();
 
-            <div className="titulo">
-                <h1>VIDEOJUEGOS</h1>
-                <p>CATÁLOGO DE VIDEOJUEGOS</p>
-            </div>
+  return (
+    <div className="pantalla">
+      <div className="titulo">
+        <h1>VIDEOJUEGOS</h1>
+        <p>CATÁLOGO DE VIDEOJUEGOS</p>
+      </div>
 
-            <div className="tabla-container">
+      <div className="tabla-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Género</th>
+              <th>Plataforma</th>
+              <th>Año</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Progreso</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
 
-                <table>
+          <tbody>
+            {videojuegos.map((vdj) => (
+              <tr key={vdj.id}>
+                <td>{vdj.titulo}</td>
 
-                    <thead>
-                        <tr>
-                            <th>Título</th>
-                            <th>Género</th>
-                            <th>Plataforma</th>
-                            <th>Año</th>
-                            <th>Precio</th>
-                            <th>Estado</th>
-                            <th>Progreso</th>
-                        </tr>
-                    </thead>
+                <td>{vdj.genero}</td>
 
-                    <tbody>
+                <td>{vdj.plataforma}</td>
 
-                        {videojuegos.map((vdj) => (
+                <td>{vdj.lanzamiento}</td>
 
-                            <tr key={vdj.id}>
+                <td>${Number(vdj.precio).toFixed(2)}</td>
 
-                                <td>{vdj.titulo}</td>
-                                <td>{vdj.genero}</td>
-                                <td>{vdj.plataforma}</td>
-                                <td>{vdj.lanzamiento}</td>
-                                <td>${vdj.precio}</td>
+                <td>
+                  <span
+                    className={
+                      vdj.disponible
+                        ? "estado on"
+                        : "estado off"
+                    }
+                  >
+                    {vdj.disponible
+                      ? "DISPONIBLE"
+                      : "NO DISPONIBLE"}
+                  </span>
+                </td>
 
-                                <td>
-                                    <span className={vdj.disponible ? "estado on" : "estado off"}>
-                                        {vdj.disponible ? "DISPONIBLE" : "NO DISPONIBLE"}
-                                    </span>
-                                </td>
+                <td>
+                  <div>{vdj.progreso}%</div>
 
-                                <td>
+                  <progress
+                    value={vdj.progreso}
+                    max="100"
+                  />
+                </td>
 
-                                    <div>{vdj.progreso}%</div>
+                <td>
+                  <button
+                    onClick={() => onEliminar(vdj.id)}
+                  >
+                    Eliminar
+                  </button>
 
-                                    <progress
-                                        value={vdj.progreso}
-                                        max="100">
-                                    </progress>
-
-                                </td>
-
-                            </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-    )
+                  <button
+                    onClick={() =>
+                      navigate("/nuevo", {
+                        state: vdj,
+                      })
+                    }
+                  >
+                    Editar
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 }
 
-export default Videojuegos;
+export default TablaVideojuegos;

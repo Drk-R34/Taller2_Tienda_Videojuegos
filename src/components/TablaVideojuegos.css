@@ -2,225 +2,181 @@
       RETRO CONSOLE STYLE
 ==============================*/
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-body{
+body {
+  background: #16112e;
+  color: white;
 
-    background:#16112e;
-    color:white;
-
-    font-family:
-        "Courier New",
-        monospace;
-
+  font-family: "Courier New", monospace;
 }
 
 /*==============================
       CONTENEDOR
 ==============================*/
 
-.pantalla{
-
-    width:95%;
-    max-width:1300px;
-    margin:30px auto;
-
+.pantalla {
+  width: 95%;
+  max-width: 1300px;
+  margin: 30px auto;
 }
 
 /*==============================
       TITULO
 ==============================*/
 
-.titulo{
-
-    margin-bottom:25px;
-
+.titulo {
+  margin-bottom: 25px;
 }
 
-.titulo h1{
+.titulo h1 {
+  color: #ffd43b;
 
-    color:#ffd43b;
+  font-size: 42px;
 
-    font-size:42px;
+  text-shadow: 4px 4px 0 #7b2cbf;
 
-    text-shadow:
-        4px 4px 0 #7b2cbf;
-
-    letter-spacing:4px;
-
+  letter-spacing: 4px;
 }
 
-.titulo p{
+.titulo p {
+  margin-top: 10px;
 
-    margin-top:10px;
+  color: #9ca3ff;
 
-    color:#9ca3ff;
-
-    letter-spacing:2px;
-
+  letter-spacing: 2px;
 }
 
 /*==============================
       TABLA
 ==============================*/
 
-.tabla-container{
+.tabla-container {
+  overflow-x: auto;
 
-    overflow-x:auto;
+  border: 5px solid #6a4cff;
 
-    border:5px solid #6a4cff;
+  background: #221a44;
 
-    background:#221a44;
-
-    box-shadow:
-
-        0 0 0 5px #3d2f77,
-
-        8px 8px 0 #090616;
-
+  box-shadow:
+    0 0 0 5px #3d2f77,
+    8px 8px 0 #090616;
 }
 
 /*==============================
       TABLA
 ==============================*/
 
-table{
+table {
+  width: 100%;
+  min-width: 950px;
 
-    width:100%;
-    min-width:950px;
-
-    border-collapse:collapse;
-
+  border-collapse: collapse;
 }
 
 /*==============================
       HEADER
 ==============================*/
 
-thead{
-
-    background:#4d3ca8;
-
+thead {
+  background: #4d3ca8;
 }
 
-th{
+th {
+  color: #fff56d;
 
-    color:#fff56d;
+  padding: 18px;
 
-    padding:18px;
+  border: 3px solid #6f5fe6;
 
-    border:3px solid #6f5fe6;
-
-    text-transform:uppercase;
-
+  text-transform: uppercase;
 }
 
 /*==============================
       FILAS
 ==============================*/
 
-td{
+td {
+  padding: 18px;
 
-    padding:18px;
-
-    border:2px solid #45377d;
-
+  border: 2px solid #45377d;
 }
 
-tbody tr:nth-child(even){
-
-    background:#2b2258;
-
+tbody tr:nth-child(even) {
+  background: #2b2258;
 }
 
-tbody tr:hover{
-
-    background:#41357d;
-
+tbody tr:hover {
+  background: #41357d;
 }
 
 /*==============================
       ESTADO
 ==============================*/
 
-.estado{
-
-    font-weight:bold;
-
+.estado {
+  font-weight: bold;
 }
 
-.on{
-
-    color:#57ff5f;
-
+.on {
+  color: #57ff5f;
 }
 
-.off{
-
-    color:#ff5f5f;
-
+.off {
+  color: #ff5f5f;
 }
 
 /*==============================
       BARRA
 ==============================*/
 
-progress{
+progress {
+  width: 160px;
 
-    width:160px;
+  height: 18px;
 
-    height:18px;
-
-    appearance:none;
-
+  appearance: none;
 }
 
-progress::-webkit-progress-bar{
+progress::-webkit-progress-bar {
+  background: #090616;
 
-    background:#090616;
-
-    border:2px solid #6a4cff;
-
+  border: 2px solid #6a4cff;
 }
 
-progress::-webkit-progress-value{
-
-    background:#37ff77;
-
+progress::-webkit-progress-value {
+  background: #37ff77;
 }
 
-progress::-moz-progress-bar{
-
-    background:#37ff77;
-
+progress::-moz-progress-bar {
+  background: #37ff77;
 }
 
 /*==============================
       RESPONSIVE
 ==============================*/
 
-@media(max-width:768px){
+@media (max-width: 768px) {
+  .pantalla {
+    width: 98%;
+  }
 
-    .pantalla{
+  .titulo h1 {
+    font-size: 30px;
+  }
 
-        width:98%;
-
-    }
-
-    .titulo h1{
-
-        font-size:30px;
-
-    }
-
-    table{
-
-        min-width:850px;
-
-    }
-
+  table {
+    min-width: 850px;
+  }
+  /* .error-mensaje {
+    color: red;
+    font-size: 14px;
+    margin-top: -8px;
+    margin-bottom: 8px;
+    display: block;
+  } */
 }

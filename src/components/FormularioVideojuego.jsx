@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import "./FormularioVideojuego.css";
 
 function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Si vienen datos desde la tabla significa que estamos editando
   const videojuegoEditar = location.state;
 
   const [videojuego, setVideojuego] = useState(
@@ -17,8 +17,13 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
       precio: "",
       disponible: true,
       progreso: 0,
+
+      fechaLanzamiento: "",
+      sinopsis: "",
+      calificacion: "",
     },
   );
+  const [errores, setErrores] = useState({});
 
   const manejarCambio = (e) => {
     const { name, value, type, checked } = e.target;
@@ -29,14 +34,61 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
     });
   };
 
+  const validarFormulario = () => {
+    let erroresActivos = {};
+
+    // Título
+    if (videojuego.titulo.trim() === "") {
+      erroresActivos.titulo = "Ingrese un título.";
+    }
+
+    // Fecha
+    const hoy = new Date().toISOString().split("T")[0];
+
+    if (videojuego.fechaLanzamiento && videojuego.fechaLanzamiento > hoy) {
+      erroresActivos.fechaLanzamiento = "La fecha no puede ser futura.";
+    }
+
+    // Sinopsis
+    if (videojuego.sinopsis.trim().length < 10) {
+      erroresActivos.sinopsis = "La sinopsis debe tener mínimo 10 caracteres.";
+    }
+
+    if (videojuego.sinopsis.length > 250) {
+      erroresActivos.sinopsis =
+        "La sinopsis no puede superar los 250 caracteres.";
+    }
+
+    // Calificación
+    if (videojuego.calificacion < 1 || videojuego.calificacion > 100) {
+      erroresActivos.calificacion = "La calificación debe estar entre 1 y 100.";
+    }
+
+    if (videojuego.precio === "" || videojuego.precio <= 0) {
+      erroresActivos.precio = "Ingrese un precio válido.";
+    }
+
+    return erroresActivos;
+  };
+
   const guardar = (e) => {
     e.preventDefault();
+
+    const erroresActivos = validarFormulario();
+
+    if (Object.keys(erroresActivos).length > 0) {
+      setErrores(erroresActivos);
+      return;
+    }
+
+    setErrores({});
 
     const juego = {
       ...videojuego,
       lanzamiento: Number(videojuego.lanzamiento),
       precio: Number(videojuego.precio),
       progreso: Number(videojuego.progreso),
+      calificacion: Number(videojuego.calificacion),
     };
 
     if (videojuegoEditar) {
@@ -49,21 +101,12 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
   };
 
   return (
-    <div className="pantalla">
+    <div className="formulario-container">
       <div className="titulo">
         <h1>{videojuegoEditar ? "EDITAR VIDEOJUEGO" : "NUEVO VIDEOJUEGO"}</h1>
       </div>
 
-      <form
-        onSubmit={guardar}
-        style={{
-          maxWidth: "700px",
-          margin: "30px auto",
-          display: "flex",
-          flexDirection: "column",
-          gap: "15px",
-        }}
-      >
+      <form className="formulario" onSubmit={guardar}>
         <label>Título</label>
 
         <input
@@ -71,8 +114,11 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
           name="titulo"
           value={videojuego.titulo}
           onChange={manejarCambio}
-          required
         />
+
+        {errores.titulo && (
+          <span className="error-mensaje">{errores.titulo}</span>
+        )}
 
         <label>Género</label>
 
@@ -113,7 +159,6 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
           name="lanzamiento"
           value={videojuego.lanzamiento}
           onChange={manejarCambio}
-          required
         />
 
         <label>Precio</label>
@@ -124,8 +169,48 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
           name="precio"
           value={videojuego.precio}
           onChange={manejarCambio}
-          required
         />
+
+        {errores.precio && (
+          <span className="error-mensaje">{errores.precio}</span>
+        )}
+        <label>Fecha de lanzamiento</label>
+
+        <input
+          type="date"
+          name="fechaLanzamiento"
+          value={videojuego.fechaLanzamiento}
+          onChange={manejarCambio}
+        />
+        {errores.fechaLanzamiento && (
+          <span className="error-mensaje">{errores.fechaLanzamiento}</span>
+        )}
+
+        <label>Sinopsis</label>
+
+        <textarea
+          name="sinopsis"
+          rows="4"
+          value={videojuego.sinopsis}
+          onChange={manejarCambio}
+        />
+        {errores.sinopsis && (
+          <span className="error-mensaje">{errores.sinopsis}</span>
+        )}
+
+        <label>Calificación</label>
+
+        <input
+          type="number"
+          name="calificacion"
+          min="1"
+          max="100"
+          value={videojuego.calificacion}
+          onChange={manejarCambio}
+        />
+        {errores.calificacion && (
+          <span className="error-mensaje">{errores.calificacion}</span>
+        )}
 
         <label>Progreso (%)</label>
 
@@ -140,7 +225,7 @@ function FormularioVideojuego({ agregarVideojuego, editarVideojuego }) {
 
         <strong>{videojuego.progreso}%</strong>
 
-        <label>
+        <label className="checkbox">
           <input
             type="checkbox"
             name="disponible"

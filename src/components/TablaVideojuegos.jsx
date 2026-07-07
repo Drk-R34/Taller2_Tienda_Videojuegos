@@ -20,6 +20,9 @@ function TablaVideojuegos({ videojuegos, onEliminar }) {
               <th>Plataforma</th>
               <th>Año</th>
               <th>Precio</th>
+              <th>Fecha</th>
+              <th>Sinopsis</th>
+              <th>Calificación</th>
               <th>Estado</th>
               <th>Progreso</th>
               <th>Acciones</th>
@@ -39,35 +42,26 @@ function TablaVideojuegos({ videojuegos, onEliminar }) {
 
                 <td>${Number(vdj.precio).toFixed(2)}</td>
 
+                <td>{vdj.fechaLanzamiento}</td>
+
+                <td>{vdj.sinopsis}</td>
+
+                <td>{vdj.calificacion}</td>
+
                 <td>
-                  <span
-                    className={
-                      vdj.disponible
-                        ? "estado on"
-                        : "estado off"
-                    }
-                  >
-                    {vdj.disponible
-                      ? "DISPONIBLE"
-                      : "NO DISPONIBLE"}
+                  <span className={vdj.disponible ? "estado on" : "estado off"}>
+                    {vdj.disponible ? "DISPONIBLE" : "NO DISPONIBLE"}
                   </span>
                 </td>
 
                 <td>
                   <div>{vdj.progreso}%</div>
 
-                  <progress
-                    value={vdj.progreso}
-                    max="100"
-                  />
+                  <progress value={vdj.progreso} max="100" />
                 </td>
 
                 <td>
-                  <button
-                    onClick={() => onEliminar(vdj.id)}
-                  >
-                    Eliminar
-                  </button>
+                  <button onClick={() => onEliminar(vdj.id)}>Eliminar</button>
 
                   <button
                     onClick={() =>
